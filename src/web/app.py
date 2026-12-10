@@ -329,6 +329,26 @@ def main():
 
         st.markdown("---")
 
+    chinese = st.session_state.language == "zh_CN"
+    filing_url = "https://www.sec.gov/Archives/edgar/data/1318605/000162828025045968/tsla-20250930.htm"
+    title = "AI 回答核查示例 · 2025 年第三季度" if chinese else "AI answer review · Q3 2025"
+    with st.expander(title, expanded=True):
+        if chinese:
+            st.markdown("**问题**　2025 年第三季度，特斯拉每 100 美元营收中，有多少净利润归属于普通股股东？")
+            st.markdown("**AI 回答**　约 4.89 美元。这个数字衡量的是归属于普通股股东的利润。")
+            st.markdown("**财报核查**　查看截至 2025 年 9 月 30 日的三个月损益表。总营收为 28,095 百万美元，"
+                        "归属于普通股股东的净利润为 1,373 百万美元。1,373 ÷ 28,095 × 100 ≈ 4.89，回答准确。"
+                        "如果问题问的是集团整体净利润，分子应取 1,389 百万美元，结果约为 4.94 美元。")
+            st.markdown(f"[查看 Tesla 10-Q 原文 · 合并损益表]({filing_url})")
+        else:
+            st.markdown("**Question**　For every USD 100 of Tesla’s Q3 2025 revenue, how much net income was attributable to common stockholders?")
+            st.markdown("**AI answer**　About USD 4.89. This measures the earnings attributable to common stockholders.")
+            st.markdown("**Filing check**　In the three months ended September 30, 2025, Tesla reported revenue of USD 28,095 million "
+                        "and net income attributable to common stockholders of USD 1,373 million. "
+                        "1,373 ÷ 28,095 × 100 ≈ 4.89, confirming the answer. For consolidated net income, "
+                        "the numerator would be USD 1,389 million, yielding about USD 4.94 per USD 100.")
+            st.markdown(f"[Read Tesla’s Form 10-Q · Consolidated Statements of Operations]({filing_url})")
+
     # 创建标签页
     tab1, tab2, tab3, tab4 = st.tabs([
         i18n.t("tab_revenue"),
